@@ -8,6 +8,45 @@ import { Favicons } from '../components/Favicons';
 import { Snippets } from '../components/Snippets';
 import { BadgeSample } from '../components/BadgeSample';
 import { useDebounce } from '../hooks/useDebounce';
+import { Seo } from '../components/Seo';
+import { Faq, faqItems } from '../components/Faq';
+import { PUBLIC_SITE_URL, SITE_NAME, SITE_URL } from '../lib/site';
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      "url": `${SITE_URL}/`,
+      "name": SITE_NAME,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${SITE_URL}/#app`,
+      "name": SITE_NAME,
+      "url": `${SITE_URL}/`,
+      "description": "Free visitor counter badge for GitHub profiles, repository READMEs and websites, with a status page for visitor statistics.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "image": `${SITE_URL}/preview.png`,
+      "author": { "@type": "Person", "name": "Elio Struyf", "url": "https://www.eliostruyf.com" },
+      "sameAs": ["https://github.com/estruyf/web-visitorbadge-nextjs"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      "mainEntity": faqItems.map(item => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+      }))
+    }
+  ]
+};
 
 const defaultLabelColor = "#555555";
 
@@ -122,28 +161,20 @@ export default function Home() {
 
   const getStatusLink = () => {
     if (debounceUsername) {
-      return `${process.env.NEXT_PUBLIC_SITE_URL}/status?path=${encodeURIComponent(debounceUsername)}`;
+      return `${PUBLIC_SITE_URL}/status?path=${encodeURIComponent(debounceUsername)}`;
     }
     return '';
   };
 
   return <>
+    <Seo
+      title="Visitor Badge: free visitor counter for GitHub READMEs and websites"
+      description="Create a free visitor counter badge for your GitHub profile, repository README or website. Pick colors and style, copy the Markdown or HTML, and see your visitor stats."
+      path="/"
+      jsonLd={homeJsonLd} />
+
     <Head>
-      <title>Create your visitor counter/badge</title>
-      <meta name="description" content="Create your visitor counter/badge which you can use on your website or GitHub profile." />
-      <meta property="og:description" content="Create your visitor counter/badge which you can use on your website or GitHub profile." />
-      <meta property="twitter:description" content="Create your visitor counter/badge which you can use on your website or GitHub profile." />
-
       <link rel="preconnect" href={process.env.NEXT_PUBLIC_VISITOR_API} />
-
-      <meta property="og:type" content="website" />
-      <meta property="twitter:card" content="summary_large_image" />
-
-      <meta property="twitter:image" content={`https://visitorbadge.io/preview.png`} />
-      <meta property="og:image" content={`https://visitorbadge.io/preview.png`} />
-
-      <meta property="twitter:url" content="" />
-      <meta property="og:url" content="" />
     </Head>
 
     <Favicons />
@@ -246,6 +277,8 @@ export default function Home() {
           </div>
         </section>
       </div>
+
+      <Faq />
     </Page>
   </>;
 }

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Issue } from './Issue';
 import { Sponsor } from './Sponsor';
+import { PUBLIC_SITE_URL } from '../lib/site';
 
 export interface IStatusProps {
   username?: string;
@@ -27,16 +28,16 @@ export const Status: React.FunctionComponent<IStatusProps> = ({
             {
               username ? (
                 <a
-                  href={`${process.env.NEXT_PUBLIC_SITE_URL}/status?path=${encodeURIComponent(username)}`}
+                  href={`${PUBLIC_SITE_URL}/status?path=${encodeURIComponent(username)}`}
                   className="text-amber-700 underline underline-offset-2 hover:text-ink-900"
                   title="Open status page in new tab"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {process.env.NEXT_PUBLIC_SITE_URL}/status?path={username}
+                  {PUBLIC_SITE_URL}/status?path={username}
                 </a>
               ) : (
-                <code className="text-ink-500">{process.env.NEXT_PUBLIC_SITE_URL}/status?path={`<URL>`}</code>
+                <code className="text-ink-500">{PUBLIC_SITE_URL}/status?path={`<URL>`}</code>
               )
             }
           </div>
