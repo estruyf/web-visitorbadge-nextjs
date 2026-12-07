@@ -183,8 +183,8 @@ export const StatusPage: React.FunctionComponent<IStatusPageProps> = ({ url, use
         <meta property="og:type" content="website" />
         <meta property="twitter:card" content="summary_large_image" />
 
-        <meta property="twitter:image" content={`https://visitorbadge.io/preview.png`} />
-        <meta property="og:image" content={`https://visitorbadge.io/preview.png`} />
+        <meta name="twitter:image" content={`https://visitorbadge.io/og-image.png`} />
+        <meta property="og:image" content={`https://visitorbadge.io/og-image.png`} />
 
         <meta property="og:url" content="https://visitorbadge.io/status" />
 

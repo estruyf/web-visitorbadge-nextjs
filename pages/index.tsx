@@ -32,7 +32,7 @@ const homeJsonLd = {
       "operatingSystem": "Any",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "image": `${SITE_URL}/preview.png`,
+      "image": `${SITE_URL}/og-image.png`,
       "author": { "@type": "Person", "name": "Elio Struyf", "url": "https://www.eliostruyf.com" },
       "sameAs": ["https://github.com/estruyf/web-visitorbadge-nextjs"]
     },
