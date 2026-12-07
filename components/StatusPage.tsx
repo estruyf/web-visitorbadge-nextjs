@@ -173,7 +173,7 @@ export const StatusPage: React.FunctionComponent<IStatusPageProps> = ({ url, use
   return (
     <>
       <Head>
-        <title>Visitor overview for {trackingPath}</title>
+        <title>{`Visitor overview for ${trackingPath}`}</title>
         <meta name="description" content={`Visitor overview for ${trackingPath}`} />
         <meta property="og:description" content={`Visitor overview for ${trackingPath}`} />
         <meta property="twitter:description" content={`Visitor overview for ${trackingPath}`} />
@@ -186,10 +186,9 @@ export const StatusPage: React.FunctionComponent<IStatusPageProps> = ({ url, use
         <meta property="twitter:image" content={`https://visitorbadge.io/preview.png`} />
         <meta property="og:image" content={`https://visitorbadge.io/preview.png`} />
 
-        <meta property="twitter:url" content="https://www.visitorbadge.io/status" />
-        <meta property="og:url" content="https://www.visitorbadge.io/status" />
+        <meta property="og:url" content="https://visitorbadge.io/status" />
 
-        <meta name="robots" content="noindex" />
+        <meta name="robots" content="noindex, follow" key="robots" />
       </Head>
 
       <div className="flex flex-col min-h-screen">
